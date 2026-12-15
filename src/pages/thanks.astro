@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Message sent | Nicle" noindex>
+  <Header away />
+  <main id="main" class="band"><div class="wrap"><h1>Thank you. Your message is on its way.</h1><p class="lead">We will reply to the email address you gave us.</p><p class="back"><a class="btn main" href="/">Back to nicle.tech</a></p></div></main>
+  <Footer />
+</Base>
+<style>h1 { font-size: clamp(2.6rem, 7vw, 5rem); max-width: 14ch; } main { min-height: 62vh; display: grid; align-items: center; } .wrap { width: 100%; } .back { margin-top: 2rem; }</style>

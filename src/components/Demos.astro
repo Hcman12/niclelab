@@ -1,0 +1,133 @@
+---
+import { growthLoop } from '../data/site';
+const scenes = [
+  { id: 'number', title: 'A Nicer number, not a SIM number', text: 'You share +10 123 4567. Your real number stays private.' },
+  { id: 'voice', title: '“Hey Nicer”', text: 'Say it, and NicerApp writes and sends it.' },
+  { id: 'mail', title: 'A code lands in NicerMail', text: 'It arrives in the same app, so there is no inbox to go and check.' },
+];
+const pts = [[130, 420], [130, 130], [400, 285], [670, 440], [670, 150]];
+---
+<section class="band" id="demos" aria-labelledby="demos-h">
+  <div class="wrap">
+    <h2 id="demos-h" data-reveal>See how it feels to use.</h2>
+    <p class="lead" data-reveal>These are scripted demos and drawings. None of it is live user activity.</p>
+
+    <div class="chat" data-chat>
+      <div class="phone" data-reveal>
+        <p class="label">Scripted demo</p>
+        <div class="screen">
+          <div class="head"><i aria-hidden="true">A</i><p><b>Ada</b><span>+10 765 4321</span></p></div>
+          <ul>
+            <li class="in" data-s="number">Send me your number, make I call you.</li>
+            <li class="out" data-s="number">+10 123 4567</li>
+            <li class="in" data-s="number">This one no be SIM number o.</li>
+            <li class="out" data-s="number">Na my Nicer number. My SIM number na my own.</li>
+            <li class="sys voice" data-s="voice"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>“Hey Nicer, tell Ada I’m ten minutes away.”</li>
+            <li class="out" data-s="voice">I’m ten minutes away.</li>
+            <li class="sys mail" data-s="mail"><b>NicerMail</b>Your verification code is <strong>482 016</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="steps" data-reveal>
+        <ol>{scenes.map((s) => <li data-scene={s.id}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+        <button type="button" class="btn line" data-replay hidden>Play the demo again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vins">
+    <div class="wrap">
+      <h3 data-reveal>On NicerWave, you are heard before you have followers.</h3>
+      <p class="lead" data-reveal>Illustrated cards in the shape of Vins, NicerWave’s short videos. They are not real posts.</p>
+    </div>
+    <ul tabindex="0" role="list" aria-label="Illustrated NicerWave cards, scroll sideways">
+      <li class="v1">
+        <svg viewBox="0 0 270 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(0 -40)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path opacity=".95" d="M100 236a50 50 0 0 1 70 0"/><path opacity=".75" d="M70 200a94 94 0 0 1 130 0"/><path opacity=".5" d="M42 164a136 136 0 0 1 186 0"/><path opacity=".3" d="M14 128a178 178 0 0 1 242 0"/></g><circle cx="135" cy="234" r="17" fill="#fff"/></svg>
+        <p><b>Heard without followers</b>Zero followers is a fine place to start.</p>
+      </li>
+      <li class="v2">
+        <svg viewBox="0 0 270 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="135" cy="196" r="84" fill="#ffd27a"/><path d="M0 0h84c6 110-20 210-84 262zM270 0h-84c-6 110 20 210 84 262z" fill="#7a0b34"/><path d="M0 0h44c4 90-10 170-44 214zM270 0h-44c-4 90 10 170 44 214z" fill="#a81242"/><path d="M0 284h270v116H0z" fill="#4a0724"/><path d="M118 162l58 34-58 34z" fill="#7a0b34"/></svg>
+        <p><b>Dramas</b>Stories worth coming back for.</p>
+      </li>
+      <li class="v3">
+        <svg viewBox="0 0 270 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="135" cy="330" r="150" fill="#0a3fb8"/><path d="M60 250c30-22 62-12 74 14s-14 38-2 66-30 46-60 24-40-82-12-104zM176 232c34 4 62 30 70 62-24 8-34-10-58-8s-38-52-12-54z" fill="#37a7ff"/><path d="M24 210C80 90 170 60 236 96" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M228 74l34 26-40 16 4-18z" fill="#fff"/></svg>
+        <p><b>Japa mode</b>Named for the Nigerian word for moving abroad.</p>
+      </li>
+      <li class="v4">
+        <div class="sale" aria-hidden="true"><span>How much for the bag?</span><span class="ai">It’s in stock. Shall I hold it for you?</span><span>You sabi Pidgin?</span><span class="ai">I sabi am well well. Make I reserve am?</span></div>
+        <p><b>Nicer Market</b>An AI salesperson, in English and Nigerian Pidgin.</p>
+      </li>
+      <li class="v5">
+        <svg viewBox="0 0 270 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect x="28" y="198" width="46" height="62" rx="23" fill="#37a7ff"/><rect x="84" y="152" width="46" height="108" rx="23" fill="#7a5cff"/><rect x="140" y="98" width="46" height="162" rx="23" fill="#f431cf"/><rect x="196" y="36" width="46" height="224" rx="23" fill="#ff4a55"/><circle cx="219" cy="59" r="12" fill="#fff"/></svg>
+        <p><b>NicerWorth</b>Tiers that rise as you grow, with creator earnings and payouts.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="wrap loop" data-loop>
+    <div class="lt" data-reveal>
+      <h3>Each product brings people to the next</h3>
+      <ol>{growthLoop.map((g, i) => <li><button type="button" data-step={i} aria-pressed={i === 0 ? 'true' : 'false'}><i aria-hidden="true">{i + 1}</i><span><b>{g.title}</b>{g.text}</span></button></li>)}</ol>
+    </div>
+    <svg data-reveal viewBox="0 0 800 520" role="img" aria-label="The growth loop drawn as the Nicle N: watch a Vin, engage, join NicerWave, link accounts, invite contacts, then back to the start.">
+      <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="670" y2="0"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#e02bbd"/><stop offset="1" stop-color="#ff4a55"/></linearGradient></defs>
+      <path d="M670 96C650 18 520 22 400 22S40 10 34 230c-4 110 10 170 44 196" fill="none" stroke="#8f89c2" stroke-width="5" stroke-dasharray="1 15" stroke-linecap="round"/>
+      <path d="M130 420V130L670 440V150" fill="none" stroke="url(#lg)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+      {pts.map(([x, y], i) => <g data-node={i} class:list={['node', { on: i === 0 }]}><circle cx={x} cy={y} r="34"/><text x={x} y={y + 12}>{i + 1}</text></g>)}
+    </svg>
+  </div>
+</section>
+<style>
+  .chat { display: grid; grid-template-columns: minmax(0, 400px) 1fr; gap: clamp(2rem, 8vw, 8rem); align-items: center; margin-top: 3.5rem; }
+  .phone { background: #05040f; border-radius: 46px; padding: 12px; box-shadow: 0 0 0 1.5px #ffffff3d, -50px 30px 120px #0a51d680, 60px -20px 120px #b3128f73; position: relative; }
+  .label { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #fff; color: #17123d; font-weight: 750; font-size: .9rem; padding: .2rem .95rem; border-radius: 99px; white-space: nowrap; }
+  .screen { border-radius: 36px; overflow: hidden; background: #100c36; }
+  .head { display: flex; gap: .8rem; align-items: center; background: #1c1750; padding: 1.4rem 1.25rem .9rem; }
+  .head i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(130deg, #0a62ee, #cc12a6); font: 700 1.2rem var(--display); }
+  .head p { line-height: 1.3; } .head b, .head span { display: block; } .head span { color: var(--soft); font-size: .9rem; }
+  .screen ul { padding: 1.1rem 1rem 1.5rem; min-height: 500px; display: flex; flex-direction: column; justify-content: flex-end; gap: .55rem; }
+  .screen li { max-width: 82%; padding: .6rem 1rem; border-radius: 22px; line-height: 1.4; font-size: 1rem; }
+  .in { background: #2a2468; align-self: flex-start; border-bottom-left-radius: 7px; }
+  .out { background: #5a22cf; align-self: flex-end; border-bottom-right-radius: 7px; }
+  .screen .sys { max-width: none; align-self: stretch; }
+  .voice { background: linear-gradient(100deg, #0a55d8, #8f27cf 55%, #b3128f); font-weight: 650; display: flex; gap: .85rem; align-items: center; }
+  .mail { background: #f6f4ff; color: #17123d; } .mail b { display: block; color: #a30d86; } .mail strong { white-space: nowrap; font-size: 1.1rem; }
+  .bars { display: flex; gap: 3px; height: 28px; align-items: center; flex: none; }
+  .bars i { width: 4px; border-radius: 4px; background: #fff; height: 50%; } .bars i:nth-child(2n) { height: 95%; } .bars i:nth-child(3n) { height: 70%; }
+  .screen li.off { display: none; }
+  .steps ol { display: grid; gap: 2rem; } .steps li { transition: opacity .35s; } .steps li.dim { opacity: .55; }
+  .steps li p { color: var(--soft); margin-top: .4rem; font-size: 1.1rem; max-width: 36ch; }
+  .steps h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+  .steps .btn { margin-top: 2.25rem; background: none; } .steps [hidden] { display: none; }
+
+  .vins { margin: clamp(5rem, 9vw, 8rem) calc(var(--gut) * -1) 0; }
+  .vins .wrap { padding: 0 var(--gut); max-width: calc(var(--max) + 2 * var(--gut)); }
+  .vins h3, .loop h3 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); max-width: 20ch; font-weight: 700; }
+  .vins ul { display: flex; gap: 1rem; overflow-x: auto; padding: 2.25rem max(var(--gut), calc(50vw - var(--max) / 2)) 1.5rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #4b4590 transparent; }
+  .vins li { flex: 0 0 258px; height: 420px; border-radius: 32px; overflow: hidden; position: relative; scroll-snap-align: center; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .vins li:hover { transform: translateY(-8px) rotate(-1deg); }
+  .vins svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vins li p { position: absolute; inset: auto 0 0; padding: 3.2rem 1.25rem 1.25rem; line-height: 1.4; background: linear-gradient(#0a062400, #0a0624e6 42%); }
+  .vins li b { display: block; font: 700 1.35rem/1.25 var(--display); }
+  .v1 { background: linear-gradient(160deg, #0a6cff, #5a22cf 60%, #b3128f); } .v2 { background: linear-gradient(#e02b52, #ff7a4a); } .v3 { background: linear-gradient(#120b52, #4426b8 70%); } .v4 { background: linear-gradient(170deg, #f431cf, #8f1fd0 70%); } .v5 { background: linear-gradient(#2a2080, #17103f); }
+  .sale { display: grid; gap: .6rem; padding: 1.5rem 1.1rem; font-size: .95rem; line-height: 1.35; }
+  .sale span { background: #fff; color: #17123d; padding: .55rem .9rem; border-radius: 18px 18px 18px 6px; justify-self: start; max-width: 88%; }
+  .sale .ai { justify-self: end; background: #2a0a5e; color: #fff; border-radius: 18px 18px 6px 18px; }
+
+  .loop { margin-top: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; } .loop > svg { width: 100%; height: auto; }
+  .lt ol { margin-top: 1.5rem; display: grid; gap: .25rem; }
+  .lt button { display: flex; gap: 1rem; width: 100%; text-align: left; background: none; border: 0; border-radius: 24px; padding: .75rem 1rem; line-height: 1.45; color: var(--soft); transition: background .25s, color .25s; }
+  .lt button:hover { color: #fff; } .lt button[aria-pressed='true'] { background: var(--night-3); color: #fff; }
+  .lt b { display: block; color: #fff; font: 700 1.2rem/1.35 var(--display); } .lt i { font: 700 1.2rem/1.35 var(--display); flex: 0 0 1ch; }
+  .node circle { fill: #07051c; transition: fill .3s; } .node text { fill: #fff; font: 750 34px var(--display); text-anchor: middle; transition: fill .3s; }
+  .node.on circle { fill: #fff; } .node.on text { fill: #07051c; }
+  @media (prefers-reduced-motion: no-preference) {
+    .play .screen li:not(.off) { animation: pop .35s cubic-bezier(.2,.8,.2,1); } @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+    .bars i { animation: bar .7s ease-in-out infinite alternate; } .bars i:nth-child(2n) { animation-delay: -.4s; } @keyframes bar { to { transform: scaleY(.4); } }
+  }
+  @media (max-width: 860px) {
+    .chat, .loop { grid-template-columns: minmax(0, 1fr); } .chat { margin-top: 3rem; }
+    .phone { max-width: 400px; width: 100%; margin: auto; box-shadow: 0 0 0 1.5px #ffffff3d; } .screen ul { min-height: 480px; }
+    .steps ol { gap: 1.4rem; }
+  }
+</style>

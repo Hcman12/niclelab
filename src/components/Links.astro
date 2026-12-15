@@ -1,0 +1,19 @@
+---
+import type { Link } from '../data/site';
+interface Props { links: Link[]; name: string }
+const { links, name } = Astro.props;
+---
+{links.length > 0 && (
+  <p class="links">
+    {links.map((l) => {
+      const out = l.url.startsWith('http');
+      return <a href={l.url} data-track={`link:${name}:${l.label}`} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}{out && <span class="sr"> for {name}, opens in a new tab</span>}<span aria-hidden="true" class="ar">{out ? '↗' : '↓'}</span></a>;
+    })}
+  </p>
+)}
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+  a { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: .4rem 1rem; border-radius: 99px; border: 1.5px solid var(--edge); color: var(--ink); text-decoration: none; font-weight: 650; font-size: .95rem; transition: background .2s, border-color .2s; }
+  a:hover { background: #ffffff14; border-color: #ffffff66; }
+  .ar { opacity: .7; }
+</style>

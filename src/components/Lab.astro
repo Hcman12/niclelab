@@ -1,0 +1,118 @@
+---
+import { lab, supportTypes } from '../data/site';
+import Badge from './Badge.astro';
+const routes = supportTypes.filter((s) => s.id !== 'other');
+---
+<section class="band" id="lab" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="top" data-reveal>
+      <Badge status="planned" />
+      <h2 id="lab-h">The Nicer AI lab is planned. Help us build it.</h2>
+      <p class="lead">We plan to open an AI lab in Port Harcourt, Nigeria. No land has been bought yet. What you see here is the plan, and what it takes to make it real.</p>
+    </div>
+
+    <div class="plan" data-plan>
+      <figure data-reveal>
+        <svg viewBox="0 0 760 560" role="img" aria-label="Floor-plan style drawing of the planned lab, with four areas: language and voice, small phones and weak networks, models behind NicerWave, and jobs and training.">
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#fff" stroke-opacity=".16"/></pattern></defs>
+          <rect width="760" height="560" fill="url(#grid)"/>
+          <g class="rooms">
+            <path data-room="voice" d="M40 40h380v230H40z"/><path data-room="device" d="M420 40h300v230H420z"/><path data-room="wave" d="M40 270h270v250H40z"/><path data-room="people" d="M310 270h410v250H310z"/>
+          </g>
+          <g class="walls">
+            <path pathLength="1" d="M330 520H40V40h680v480H430"/><path pathLength="1" d="M420 40v70M420 180v90"/><path pathLength="1" d="M40 270h90M200 270h330M600 270h120"/><path pathLength="1" d="M310 270v60M310 400v120"/>
+          </g>
+          <g class="thin">
+            <path d="M430 520a100 100 0 0 0-100-100v100M420 110a70 70 0 0 1 70 70M130 270a70 70 0 0 0 70 70M530 270a70 70 0 0 1 70-70M310 330a70 70 0 0 1 70 70"/>
+            <!-- voice booth and desks -->
+            <circle cx="104" cy="104" r="40"/><path d="M104 84v22M92 98a12 12 0 0 0 24 0M104 112v10"/><rect x="180" y="66" width="200" height="34" rx="6"/><rect x="180" y="150" width="200" height="34" rx="6"/>
+            <path d="M200 83h22M240 83h22M280 83h22M320 83h22M200 167h22M240 167h22M280 167h22M320 167h22"/>
+            <!-- phone test bench -->
+            <rect x="520" y="66" width="170" height="44" rx="6"/><path d="M540 76h14v24h-14zM566 76h14v24h-14zM592 76h14v24h-14zM618 76h14v24h-14zM644 76h14v24h-14z"/><path d="M640 196a40 40 0 0 1 56 0M652 210a22 22 0 0 1 32 0"/><circle cx="668" cy="224" r="4"/>
+            <!-- compute -->
+            <rect x="66" y="400" width="34" height="94" rx="4"/><rect x="112" y="400" width="34" height="94" rx="4"/><rect x="158" y="400" width="34" height="94" rx="4"/><path d="M72 420h22M72 438h22M72 456h22M118 420h22M118 438h22M118 456h22M164 420h22M164 438h22M164 456h22"/>
+            <!-- training room -->
+            <rect x="470" y="300" width="220" height="10" rx="4"/><path d="M480 384h54M560 384h54M640 384h54M480 426h54M560 426h54M640 426h54M480 468h54M560 468h54M640 468h54"/>
+          </g>
+          <g class="txt"><text x="64" y="238">Language and voice</text><text x="524" y="152">Small phones</text><text x="64" y="366">NicerWave models</text><text x="470" y="350">Jobs and training</text></g>
+          <g class="dim"><path d="M40 544h680M40 536v16M720 536v16"/></g>
+        </svg>
+        <figcaption>Concept drawing of the plan. It is not an existing building, and the final layout depends on the space.</figcaption>
+      </figure>
+      <ol data-reveal>
+        {lab.rooms.map((r, i) => (
+          <li><button type="button" data-room={r.id} aria-pressed={i === 0 ? 'true' : 'false'}><strong>{r.title}</strong><span>{r.text}</span></button></li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3 data-reveal>How a model gets from speech to your phone</h3>
+      <ol class="pipe" data-reveal>
+        {lab.pipeline.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+
+    <div class="two">
+      <div data-reveal>
+        <h3>Where Miva goes next</h3>
+        <ul class="miva">{lab.miva.map((m) => <li><p><b>{m.when}</b> <Badge status={m.status} /></p><span>{m.text}</span></li>)}</ul>
+      </div>
+      <div data-reveal>
+        <h3>The road from here</h3>
+        <ol class="road">{lab.roadmap.map((r) => <li class:list={{ now: r.now }}><b>{r.title}</b><span>{r.text}</span></li>)}</ol>
+        <p class="tag">Ordered by milestone. We will set dates when funding is in place.</p>
+      </div>
+    </div>
+
+    <div class="ph" data-reveal>
+      <div><h3>Why Port Harcourt?</h3><p>Our engineering is already based there. The lab builds on a team that has shipped seven live products, instead of starting cold. $50,000 of the $200,000 we are raising is for the lab.</p></div>
+      <div><p class="q">How would you like to help?</p><p class="routes">{routes.map((r) => <a href="#support" data-support={r.id} data-track={`cta:lab-${r.id}`}>{r.label}</a>)}</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .band { background: radial-gradient(90% 46% at 82% 4%, #2f63ff, #2f63ff00), linear-gradient(#1226d4, #0c16a6 62%, #0a0f7e); border-radius: clamp(36px, 6vw, 88px); }
+  h2 { margin-top: 1rem; max-width: 18ch; }
+  .lead, .tag { color: #dbe2ff; }
+  .plan { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 3.5rem; }
+  figure { margin: 0; } figcaption { font-size: .92rem; color: #dbe2ff; margin-top: .75rem; max-width: 52ch; }
+  svg { display: block; width: 100%; height: auto; }
+  .rooms path { fill: #fff; fill-opacity: 0; transition: fill-opacity .35s; cursor: pointer; } .rooms path.on { fill: #ff3ed6; fill-opacity: .62; }
+  .walls path { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .thin { fill: none; stroke: #cfd9ff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .dim { stroke: #cfd9ff; stroke-width: 1.5; fill: none; }
+  .txt { fill: #fff; font: 700 25px var(--display); pointer-events: none; }
+  .plan ol { display: grid; gap: .4rem; }
+  .plan button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: .95rem 1.25rem; border-radius: 24px; transition: background .25s; }
+  .plan button:hover { background: #ffffff1a; } .plan button[aria-pressed='true'] { background: #fff; color: #0c16a6; }
+  .plan strong { display: block; font: 700 1.3rem/1.25 var(--display); } .plan button span { display: block; margin-top: .2rem; font-size: 1rem; line-height: 1.5; }
+
+  .block { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .pipe { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 1.5rem; background: linear-gradient(100deg, #0a66dc, #7b35ea 34%, #cc12a6 66%, #d9263a); background-size: 180% 100%; border-radius: 48px; overflow: hidden; position: relative; }
+  .pipe li { padding: 1.7rem 1.6rem 1.8rem 2.6rem; position: relative; }
+  .pipe li + li::before { content: ''; position: absolute; left: 0; top: 50%; width: 26px; height: 26px; border: solid #fff; border-width: 5px 5px 0 0; border-radius: 3px; transform: translate(-50%, -50%) rotate(45deg); }
+  .pipe strong { display: block; font: 700 1.5rem/1.2 var(--display); } .pipe span { display: block; margin-top: .35rem; line-height: 1.45; font-size: 1rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .miva, .road { margin-top: 1.5rem; display: grid; gap: 1.4rem; } .miva b, .road b { font: 700 1.25rem/1.3 var(--display); } .miva p { display: flex; align-items: center; gap: .7rem; } .miva span, .road span { color: #e4e9ff; }
+  .road li { display: grid; padding-left: 2.6rem; position: relative; } .road li::before { content: ''; position: absolute; left: 0; top: .2rem; width: 20px; height: 20px; border-radius: 50%; border: 4px solid #fff; background: #0c16a6; z-index: 1; } .road li:not(:last-child)::after { content: ''; position: absolute; left: 8px; top: 1.2rem; bottom: -1.7rem; width: 4px; background: #ffffff59; }
+  .road .now::before { background: #ff3ed6; box-shadow: 0 0 0 7px #ff3ed64d; } .road + .tag { margin-top: 1.5rem; }
+
+  .ph { margin-top: clamp(3.5rem, 7vw, 6rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 5vw, 5rem); align-items: start; } .ph h3 + p { margin-top: .75rem; color: #e4e9ff; max-width: 48ch; }
+  .q { font: 650 clamp(1.4rem, 2.4vw, 1.85rem)/1.15 var(--display); } .routes { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+  .routes a { background: #fff; color: #0c16a6; text-decoration: none; font-weight: 750; padding: .7rem 1.25rem; min-height: 46px; border-radius: 99px; transition: background .2s, color .2s; } .routes a:hover { background: #c4109f; color: #fff; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .walls path { transition: stroke-dashoffset 1.8s .25s ease-in-out; } figure.wait .walls path { stroke-dashoffset: 1; }
+    .pipe { animation: flow 7s ease-in-out infinite alternate; } @keyframes flow { to { background-position: 100% 0; } }
+    .pipe li { animation: step 6s infinite; } .pipe li:nth-child(2) { animation-delay: 1.5s; } .pipe li:nth-child(3) { animation-delay: 3s; } .pipe li:nth-child(4) { animation-delay: 4.5s; }
+    @keyframes step { 0%, 24%, 100% { background: #ffffff00; } 8%, 16% { background: #ffffff2b; } }
+  }
+  @media (max-width: 860px) {
+    .plan, .two, .ph { grid-template-columns: minmax(0, 1fr); } .plan { margin-top: 2.25rem; }
+    .pipe { grid-template-columns: 1fr; border-radius: 34px; background: linear-gradient(#0a66dc, #7b35ea 34%, #cc12a6 66%, #d9263a); }
+    .pipe li { padding: 1.35rem 1.5rem 1.5rem; } .pipe li + li { padding-top: 1.9rem; } .pipe li + li::before { left: 2.4rem; top: 2px; width: 18px; height: 18px; transform: translate(-50%, -50%) rotate(135deg); }
+    .txt { font-size: 29px; }
+  }
+</style>

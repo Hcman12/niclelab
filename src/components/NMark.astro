@@ -1,0 +1,30 @@
+---
+/** The folded-ribbon N, redrawn as vector from nicle-logo.png. `id` keeps gradient ids unique per use. */
+interface Props { id: string; class?: string; title?: string; fold?: boolean }
+const { id, class: cls, title, fold = false } = Astro.props;
+const u = (n: string) => `url(#${id}-${n})`;
+---
+<svg class:list={['nmark', cls, { fold }]} viewBox="0 0 1560 1250" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  <defs>
+    <linearGradient id={`${id}-a`} x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2db0ff"/><stop offset=".55" stop-color="#0a7cff"/><stop offset="1" stop-color="#0467ff"/></linearGradient>
+    <linearGradient id={`${id}-b`} x1=".85" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#0012b4"/><stop offset=".5" stop-color="#0038ee"/><stop offset="1" stop-color="#0a86ff"/></linearGradient>
+    <linearGradient id={`${id}-c`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f00b0"/><stop offset=".28" stop-color="#cf06c6"/><stop offset=".54" stop-color="#f51ccd"/><stop offset=".85" stop-color="#b800c4"/><stop offset="1" stop-color="#a800bd"/></linearGradient>
+    <linearGradient id={`${id}-d`} x1=".4" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff3543"/><stop offset=".55" stop-color="#e62c38"/><stop offset="1" stop-color="#c41f30"/></linearGradient>
+  </defs>
+  <path class="r1" fill={u('b')} d="M18 820V1040a197 197 0 0 0 394 0V462L300 520Z"/>
+  <path class="r2" fill={u('a')} d="M18 960V268C18 118 132 12 284 12c78 0 142 28 196 80l268 248L415 470 66 856C38 890 24 920 18 960Z"/>
+  <path class="r4" fill={u('d')} d="M1090 236a225 225 0 0 1 450 0v790h-210L1090 720Z"/>
+  <path class="r3" fill={u('c')} d="M415 470 503 372c75-82 175-86 245-32l342 316 205 196c75 70 158 92 245 88v70c0 132-100 230-230 230-70 0-126-26-176-72Z"/>
+</svg>
+<style>
+  .nmark { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fold .r1 { animation: rise .5s .05s cubic-bezier(.2,.8,.2,1) backwards; }
+    .fold .r2 { animation: rise .6s .2s cubic-bezier(.2,.8,.2,1) backwards; }
+    .fold .r3 { animation: across .7s .5s cubic-bezier(.3,.7,.2,1) backwards; }
+    .fold .r4 { animation: drop .6s .95s cubic-bezier(.2,.8,.2,1) backwards; }
+  }
+  @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes across { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes drop { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+</style>

@@ -1,0 +1,21 @@
+---
+import { faq } from '../data/site';
+---
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" data-reveal>The hard questions, answered.</h2>
+    <div data-reveal>
+      {faq.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
+      <p class="more">Something we missed? <a href="#contact" data-support="other" data-track="cta:faq-ask">Ask us directly.</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; } h2 { max-width: 9ch; }
+  details { border-radius: 28px; transition: background .25s; } details[open] { background: var(--night-3); } details + details { margin-top: .25rem; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1.25rem; align-items: center; font: 650 clamp(1.2rem, 1.9vw, 1.5rem)/1.25 var(--display); padding: 1.15rem 1.5rem; border-radius: 28px; }
+  summary::-webkit-details-marker { display: none; } summary:hover { background: #ffffff0d; }
+  i { flex: none; width: 13px; height: 13px; border: solid var(--magenta); border-width: 0 4px 4px 0; border-radius: 2px; transform: translateY(-3px) rotate(45deg); transition: transform .25s; } [open] i { transform: translateY(3px) rotate(225deg); }
+  details p { padding: 0 1.5rem 1.5rem; color: #d9d5f3; max-width: 62ch; } .more { padding: 1.5rem 1.5rem 0; } .more a { font-weight: 700; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } summary, details p, .more { padding-inline: 1.1rem; } }
+</style>

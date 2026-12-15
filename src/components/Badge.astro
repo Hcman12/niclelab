@@ -1,0 +1,15 @@
+---
+import { statusLabel, type Status } from '../data/site';
+interface Props { status: Status }
+const { status } = Astro.props;
+---
+<span class:list={['badge', status]}>{statusLabel[status]}</span>
+<style>
+  .badge { display: inline-flex; align-items: center; gap: .4em; padding: .2em .65em .22em; border-radius: 99px; font: 700 .78rem/1.3 var(--text); white-space: nowrap; flex: none; }
+  .badge::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
+  .live { color: #7df0ac; background: #0c3a2c; }
+  .beta { color: #ffd27a; background: #45300a; }
+  .dev { color: #a9c6ff; background: #17307a; }
+  .planned { color: #ffb0e4; background: #561048; }
+  .dev::before, .planned::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+</style>
