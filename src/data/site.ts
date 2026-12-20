@@ -292,10 +292,9 @@ export const streams: Stream[] = [
 /* ---------- Team ---------- */
 
 export const team = [
-  { name: 'Highness Chinedu Lezieanya', role: 'Founder and CEO', ownership: '75%', link: company.founderLinkedIn },
+  { name: 'Highness Chinedu Lezieanya', role: 'Founder and CEO, product and project manager', ownership: '75%', link: company.founderLinkedIn },
   { name: 'Obichi Friday', aka: 'also named Justice Friday', role: 'Co-founder', ownership: '25%' },
   { name: 'Kiowa Assing George', role: 'CFO' },
-  { name: 'Divine Amadi', role: 'Product manager and software engineer' },
   { name: 'Confidence Oluebubechi', role: 'Head of Marketing' },
 ] as { name: string; role: string; aka?: string; ownership?: string; link?: string }[];
 
